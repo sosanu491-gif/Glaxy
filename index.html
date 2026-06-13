@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Future Science Lab ULTRA</title>
+
+<style>
+body{
+margin:0;
+overflow:hidden;
+background:black;
+font-family:Arial;
+color:white;
+}
+
+/* 🌌 STAR CANVAS */
+canvas{
+position:fixed;
+top:0;
+left:0;
+}
+
+/* 🚀 INTRO */
+#intro{
+position:fixed;
+width:100%;
+height:100%;
+background:black;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:999;
+animation:fade 3s 3s forwards;
+}
+
+.rocket{
+font-size:90px;
+animation:fly 3s ease;
+text-shadow:0 0 20px #00f7ff;
+}
+
+@keyframes fly{
+0%{transform:translateY(100px);opacity:0}
+50%{opacity:1}
+100%{transform:translateY(-200px);opacity:1}
+}
+
+@keyframes fade{
+to{opacity:0;visibility:hidden}
+}
+
+/* 🪐 PLANETS */
+.planet{
+position:absolute;
+border-radius:50%;
+opacity:0.7;
+animation:float 6s infinite ease-in-out;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-20px)}
+100%{transform:translateY(0)}
+}
+
+#p1{width:70px;height:70px;background:radial-gradient(circle,#ff00ff,#440044);top:20%;left:70%;}
+#p2{width:50px;height:50px;background:radial-gradient(circle,#00f7ff,#003344);top:60%;left:80%;}
+#p3{width:90px;height:90px;background:radial-gradient(circle,#ffee00,#443300);top:70%;left:20%;}
+
+/* HEADER */
+header{
+position:fixed;
+top:0;
+width:100%;
+text-align:center;
+padding:10px;
+font-size:20px;
+color:#00f7ff;
+text-shadow:0 0 10px #00f7ff;
+background:rgba(0,0,0,0.5);
+}
+
+/* UI PANEL */
+.ui{
+position:fixed;
+top:60px;
+left:10px;
+width:300px;
+background:rgba(0,0,0,0.6);
+backdrop-filter:blur(10px);
+border:1px solid #00f7ff55;
+border-radius:15px;
+padding:10px;
+box-shadow:0 0 20px #00f7ff33;
+}
+
+.title{
+color:#00f7ff;
+font-size:18px;
+text-shadow:0 0 10px #00f7ff;
+}
+
+button{
+width:100%;
+padding:8px;
+margin-top:8px;
+background:#00f7ff;
+border:none;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+}
+
+textarea{
+width:100%;
+height:70px;
+background:#111;
+border:1px solid #00f7ff;
+color:white;
+border-radius:10px;
+padding:6px;
+}
+
+/* GRID DASHBOARD */
+.grid{
+position:fixed;
+bottom:0;
+width:100%;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:5px;
+padding:5px;
+background:rgba(0,0,0,0.6);
+}
+
+.card{
+background:rgba(0,255,255,0.05);
+border:1px solid rgba(0,255,255,0.2);
+padding:10px;
+text-align:center;
+border-radius:10px;
+cursor:pointer;
+font-size:12px;
+}
+
+/* PANEL */
+.panel{
+display:none;
+position:fixed;
+right:10px;
+top:60px;
+width:250px;
+max-height:70vh;
+overflow:auto;
+background:rgba(0,0,0,0.6);
+border:1px solid #00f7ff55;
+border-radius:10px;
+padding:10px;
+}
+
+.box{
+background:#111;
+margin:5px 0;
+padding:6px;
+border-radius:8px;
+font-size:12px;
+}
+
+/* CERT */
+.certificate{
+display:none;
+margin-top:10px;
+padding:10px;
+border:2px dashed #00f7ff;
+text-align:center;
+}
+
+.stamp{
+margin-top:5px;
+padding:5px;
+border:1px solid #00f7ff;
+transform:rotate(-5deg);
+}
+
+/* CONTACT */
+.contact{
+position:fixed;
+bottom:60px;
+left:10px;
+font-size:12px;
+}
+
+a{color:#00f7ff}
+
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+<div class="rocket">🚀</div>
+<h3>Launching Science Lab...</h3>
+</div>
+
+<header>🌌 FUTURE SCIENCE LAB ULTRA</header>
+
+<!-- PLANETS -->
+<div class="planet" id="p1"></div>
+<div class="planet" id="p2"></div>
+<div class="planet" id="p3"></div>
+
+<!-- UI PANEL -->
+<div class="ui">
+
+<div class="title">CONTROL PANEL</div>
+
+<textarea id="idea" placeholder="Enter idea..."></textarea>
+
+<button onclick="launch()">🚀 Launch</button>
+<button onclick="warp()">⚡ Warp Speed</button>
+<button onclick="check()">🧠 Evaluate</button>
+
+<div class="certificate" id="cert">
+<div>🏆 CERTIFICATE</div>
+<p id="certText"></p>
+<div class="stamp">VERIFIED</div>
+</div>
+
+</div>
+
+<!-- DASHBOARD -->
+<div class="grid">
+<div class="card" onclick="openLab('Medical')">🧬 Medical</div>
+<div class="card" onclick="openLab('AI')">🤖 AI</div>
+<div class="card" onclick="openLab('Space')">🚀 Space</div>
+<div class="card" onclick="openLab('Energy')">⚡ Energy</div>
+<div class="card" onclick="openLab('City')">🏙️ City</div>
+<div class="card" onclick="openLab('Env')">🌍 Env</div>
+</div>
+
+<!-- PANEL -->
+<div class="panel" id="panel">
+<h4 id="title"></h4>
+<div id="list"></div>
+</div>
+
+<!-- SOUND -->
+<audio id="click">
+<source src="https://www.soundjay.com/buttons/sounds/button-16.mp3">
+</audio>
+
+<audio id="warp">
+<source src="https://www.soundjay.com/mechanical/sounds/space-ship-01.mp3">
+</audio>
+
+<audio autoplay loop>
+<source src="https://www.soundjay.com/ambient/sounds/space-ambience-01.mp3">
+</audio>
+
+<script>
+
+/* STAR FIELD */
+const canvas=document.createElement("canvas");
+document.body.appendChild(canvas);
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let stars=[];
+for(let i=0;i<250;i++){
+stars.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:2,s:Math.random()*1});
+}
+
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="white";
+
+for(let s of stars){
+ctx.beginPath();
+ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+ctx.fill();
+s.y+=s.s;
+if(s.y>canvas.height){s.y=0;}
+}
+
+requestAnimationFrame(draw);
+}
+draw();
+
+/* DB */
+function gen(d){
+let a=[];
+for(let i=1;i<=25;i++){
+a.push(d+" Problem "+i+" → AI solution concept");
+}
+return a;
+}
+
+const DB={
+Medical:gen("Medical"),
+AI:gen("AI"),
+Space:gen("Space"),
+Energy:gen("Energy"),
+City:gen("Smart City"),
+Env:gen("Environment")
+};
+
+function openLab(t){
+document.getElementById("panel").style.display="block";
+document.getElementById("title").innerText=t;
+let h="";
+DB[t].forEach(x=>h+="<div class='box'>"+x+"</div>");
+document.getElementById("list").innerHTML=h;
+}
+
+/* SOUND */
+function play(id){
+let s=document.getElementById(id);
+s.currentTime=0;
+s.play();
+}
+
+function launch(){
+play("click");
+alert("🚀 Mission Launched");
+}
+
+function warp(){
+play("warp");
+stars.forEach(s=>s.s=5);
+setTimeout(()=>stars.forEach(s=>s.s=Math.random()*1),2000);
+}
+
+function check(){
+let i=document.getElementById("idea").value;
+let s=0;
+if(i.includes("AI")) s+=40;
+if(i.includes("robot")) s+=20;
+if(i.length>20) s+=20;
+document.getElementById("cert").style.display="block";
+document.getElementById("certText").innerText="Score: "+s+"/100";
+}
+
+</script>
+
+</body>
+</html>
